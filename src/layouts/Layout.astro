@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import ogImage from "../assets/img/store_inside.jpg";
 
 interface Props {
   title?: string;
@@ -42,6 +43,7 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="sl_SI" />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
   </head>
   <body>
     <slot />
