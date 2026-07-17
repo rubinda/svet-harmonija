@@ -1,36 +1,49 @@
 ---
+import { Image } from "astro:assets";
+import heroImage from "../assets/img/chelsea-shapouri-r40EYKVyutI-unsplash.jpg";
 ---
 
-<section
-  id="domov"
-  class="relative flex min-h-[100svh] items-center justify-center overflow-hidden text-center text-white"
->
+<section id="vrh" class="relative overflow-hidden pt-20">
   <div
-    class="absolute inset-0 bg-cover bg-center"
-    style="background-image: url(/img/sign_2.jpg)"
+    class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sage/10 blur-3xl"
+    aria-hidden="true"
   >
   </div>
-  <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65"></div>
 
-  <div class="relative z-10 mx-auto max-w-2xl px-5">
-    <p class="font-script text-4xl text-brand sm:text-5xl">Pozdravljeni</p>
-    <h1 class="mt-1 text-5xl font-semibold tracking-tight sm:text-7xl">Svet Harmonija</h1>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-white/85 sm:text-xl">
-      Vaš lokalni masažno terapevtski salon v Škofji vasi pri Celju.
-    </p>
-    <div class="mt-9 flex flex-wrap justify-center gap-4">
-      <a href="#ponudba" class="btn-primary">Naša ponudba</a>
-      <a href="#kontakt" class="btn-ghost">Rezervirajte termin</a>
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
+    <div class="min-w-0" data-reveal>
+      <p class="eyebrow">Pozdravljeni</p>
+      <h1 class="mt-2 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-bark sm:text-6xl">
+        Trenutek zase,<br /><span class="text-clay">v skrbnih rokah.</span>
+      </h1>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">
+        Masažno terapevtski salon Harmonija v Škofji vasi pri Celju. Osebna obravnava,
+        prilagojena prav vam — da se za trenutek ustavite in zadihate.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#kontakt" class="btn-primary">Rezervirajte termin</a>
+        <a href="#ponudba" class="link-arrow">
+          Spoznajte ponudbo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="relative min-w-0" data-reveal>
+      <div class="overflow-hidden rounded-[2rem] rounded-tr-[5rem] shadow-xl shadow-bark/10">
+        <Image
+          src={heroImage}
+          alt="Masažno olje, sveča in cvetje v salonu Harmonija"
+          widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 768px) 45vw, 90vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[4/5] w-full object-cover"
+        />
+      </div>
+      <div class="absolute -bottom-5 left-6 rounded-full bg-cream px-5 py-3 shadow-lg shadow-bark/10 ring-1 ring-sand">
+        <p class="label">Škofja vas · Celje</p>
+      </div>
     </div>
   </div>
-
-  <a
-    href="#salon"
-    aria-label="Pomik navzdol"
-    class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 transition hover:text-white"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
-  </a>
 </section>

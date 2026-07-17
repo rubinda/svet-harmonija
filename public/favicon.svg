@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Salon Harmonija">
+  <rect width="32" height="32" rx="8" fill="#c06a3e"/>
+  <g fill="#fbf8f2">
+    <rect x="9.4" y="9" width="4" height="14" rx="0.4"/>
+    <rect x="18.6" y="9" width="4" height="14" rx="0.4"/>
+    <rect x="9.4" y="14.4" width="13.2" height="3.2" rx="0.4"/>
+    <rect x="7.8" y="9" width="7.2" height="1.9" rx="0.4"/>
+    <rect x="7.8" y="21.1" width="7.2" height="1.9" rx="0.4"/>
+    <rect x="17" y="9" width="7.2" height="1.9" rx="0.4"/>
+    <rect x="17" y="21.1" width="7.2" height="1.9" rx="0.4"/>
+  </g>
+</svg>

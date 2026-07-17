@@ -2,60 +2,62 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink text-white/80">
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:grid-cols-3">
-    <div>
-      <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">Lokacija</h3>
-      <p class="leading-relaxed">
-        Masažno terapevtski salon Harmonija<br />
-        Tatjana Budja s.p.<br />
+<footer class="bg-bark text-oat/75">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <div class="grid gap-10 sm:grid-cols-3">
+      <div>
+        <span class="font-display text-2xl font-semibold text-cream">Harmonija</span>
+        <span class="font-display text-lg italic text-clay"> masažni salon</span>
+        <p class="mt-4 leading-relaxed">
+          Masažno terapevtski salon Harmonija<br />
+          Tatjana Budja s.p.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-sage">Lokacija</h3>
         <a
           href="https://www.google.com/maps/place/Škofja+vas+50a,+3211+Škofja+vas/"
           target="_blank"
           rel="noopener"
-          class="transition hover:text-white"
+          class="leading-relaxed transition hover:text-cream"
         >
-          Škofja vas 50A, 3211 Škofja vas
+          Škofja vas 50A<br />
+          3211 Škofja vas
         </a>
-      </p>
+        <p class="mt-4 leading-relaxed">
+          Termini po predhodnem naročilu preko telefona ali e-pošte.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-sage">Kontakt</h3>
+        <p class="leading-relaxed">
+          <a href="tel:+38641264809" class="transition hover:text-cream">041 264 809</a><br />
+          <a href="mailto:svetharmonija@gmail.com" class="transition hover:text-cream"
+            >svetharmonija@gmail.com</a
+          >
+        </p>
+      </div>
     </div>
 
-    <div>
-      <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">Delovni čas</h3>
-      <p class="leading-relaxed">
-        Termini so na voljo po predhodnem naročilu preko telefona ali e-pošte.
-      </p>
-    </div>
-
-    <div>
-      <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">Kontakt</h3>
-      <p class="leading-relaxed">
-        <a href="tel:+38641264809" class="transition hover:text-white">041 264 809</a><br />
-        <a href="mailto:svetharmonija@gmail.com" class="transition hover:text-white"
-          >svetharmonija@gmail.com</a
-        >
-      </p>
-    </div>
-  </div>
-
-  <div class="border-t border-white/10">
     <div
-      class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/50 sm:flex-row"
+      class="mt-14 flex flex-col items-center justify-between gap-3 border-t border-oat/15 pt-6 text-xs text-oat/45 sm:flex-row"
     >
       <p>&copy; {year} Salon Harmonija. Vse pravice pridržane.</p>
       <p class="flex items-center gap-3">
-        <span>Fotografije: <a href="https://unsplash.com/" target="_blank" rel="noopener" class="hover:text-white/80">Unsplash</a></span>
+        <span>Fotografije: <a href="https://unsplash.com/" target="_blank" rel="noopener" class="hover:text-oat/80">Unsplash</a></span>
         <a
           href="https://github.com/rubinda/svet-harmonija"
           target="_blank"
           rel="noopener"
           title="Izvorna koda"
-          class="inline-flex items-center gap-1 hover:text-white/80"
+          class="inline-flex items-center gap-1 hover:text-oat/80"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
             <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294l4-13zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0zm6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0z"></path>
           </svg>
-          Made by David
+          David
         </a>
       </p>
     </div>

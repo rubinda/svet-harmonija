@@ -1,29 +1,38 @@
 ---
+import { Image } from "astro:assets";
+import voucherImage from "../assets/img/voucher.jpg";
 ---
 
-<section id="darilni-boni" class="bg-brand/10 py-20 sm:py-28">
-  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-    <div>
-      <p class="font-script text-4xl text-brand">Podarite</p>
-      <h2 class="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Darilni bon</h2>
-      <span class="mt-5 block h-px w-16 bg-brand/60"></span>
-      <p class="mt-6 leading-relaxed text-muted">
-        Na voljo imamo tudi darilne bone. Izbirate lahko med boni, ki so unovčljivi za storitve,
-        ali pa izberete bon za določen znesek po vaši izbiri.
-      </p>
-      <p class="mt-4 leading-relaxed text-muted">
-        Darilne bone lahko tudi naročite in vam jih pošljemo po pošti.
-      </p>
-      <a href="#kontakt" class="btn-primary mt-8">Naročite darilni bon</a>
-    </div>
+<section id="darilni-boni" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div
+      class="grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-sage/12 p-8 sm:p-12 md:grid-cols-2 md:gap-14"
+      data-reveal
+    >
+      <div>
+        <p class="eyebrow">Podarite</p>
+        <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bark sm:text-5xl">
+          Darilni bon
+        </h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+          <p>
+            Razvajanje je lepo darilo. Izbirate lahko med boni za posamezno storitev ali za znesek
+            po vaši izbiri.
+          </p>
+          <p>Darilne bone lahko naročite in vam jih pošljemo po pošti.</p>
+        </div>
+        <a href="#kontakt" class="btn-primary mt-8">Naročite darilni bon</a>
+      </div>
 
-    <div>
-      <img
-        src="/img/voucher.jpg"
-        alt="Darilni bon salona Harmonija"
-        loading="lazy"
-        class="w-full rounded-2xl object-cover shadow-lg"
-      />
+      <div class="relative">
+        <Image
+          src={voucherImage}
+          alt="Darilni bon salona Harmonija"
+          widths={[400, 640, 900]}
+          sizes="(min-width: 768px) 45vw, 90vw"
+          class="w-full rotate-1 rounded-2xl object-cover shadow-xl shadow-bark/15 transition duration-500 hover:rotate-0"
+        />
+      </div>
     </div>
   </div>
 </section>

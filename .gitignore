@@ -5,3 +5,7 @@ node_modules
 # Astro
 dist/
 .astro/
+
+# env
+.env
+.env.production

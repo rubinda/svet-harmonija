@@ -1,33 +1,37 @@
 ---
+import { Image } from "astro:assets";
 import { reviews } from "../data/reviews";
 ---
 
-<section id="mnenja" class="bg-sand py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="text-center">
-      <p class="font-script text-4xl text-brand sm:text-5xl">Mnenja</p>
-      <h2 class="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-        Kaj pravijo naše stranke
+<section id="mnenja" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="text-center" data-reveal>
+      <p class="eyebrow">Mnenja</p>
+      <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bark sm:text-5xl">
+        Kaj pravijo stranke
       </h2>
-      <span class="mx-auto mt-5 block h-px w-16 bg-brand/60"></span>
     </div>
 
-    <div class="mt-14 grid gap-8 md:grid-cols-3">
+    <div class="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
       {
         reviews.map((review) => (
-          <figure class="flex flex-col rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
-            <div class="flex items-center gap-4">
-              <img
+          <figure
+            class="flex flex-col rounded-[1.5rem] bg-cream p-8 shadow-sm ring-1 ring-sand"
+            data-reveal
+          >
+            <span class="font-display text-6xl leading-none text-clay/30" aria-hidden="true">
+              &ldquo;
+            </span>
+            <blockquote class="-mt-4 flex-1 leading-relaxed text-ink/90">{review.text}</blockquote>
+            <figcaption class="mt-6 flex items-center gap-4 border-t border-sand pt-6">
+              <Image
                 src={review.image}
                 alt={review.author}
-                loading="lazy"
-                class="h-14 w-14 rounded-full object-cover"
+                width={96}
+                class="h-12 w-12 rounded-full object-cover ring-2 ring-oat"
               />
-              <figcaption class="font-script text-3xl text-brand">{review.author}</figcaption>
-            </div>
-            <blockquote class="mt-5 text-sm leading-relaxed text-muted">
-              “{review.text}”
-            </blockquote>
+              <span class="font-display text-2xl italic text-sage-deep">{review.author}</span>
+            </figcaption>
           </figure>
         ))
       }
