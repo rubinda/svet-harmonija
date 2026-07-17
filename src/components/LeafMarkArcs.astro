@@ -1,0 +1,45 @@
+---
+// The full Harmonija emblem from the original logo (no text): the three leaves plus
+// the arc above and the two lines below. Leaves recoloured sage, arc/lines in clay.
+interface Props {
+  class?: string;
+}
+const { class: className = "h-20 w-auto" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 515 455"
+  role="img"
+  aria-label="Harmonija"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id="harm-leaf-arcs" x1="0" y1="45" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a7a891"></stop>
+      <stop offset="1" stop-color="#67684f"></stop>
+    </linearGradient>
+  </defs>
+  <g fill="#c06a3e">
+    <path
+      d="M238.4,13.1c-107.2,0-194.1,83.6-194.1,186.7c0,17.1,2.4,33.7,6.9,49.4l-10.4,0.3c-4.4-15.9-6.8-32.5-6.8-49.7c0-107,91.5-193.7,204.4-193.7c106.1,0,193.3,76.7,203.4,174.8l-10.3,0.3C421.8,86.8,339.1,13.1,238.4,13.1"
+    ></path>
+    <path
+      d="M45.4,420.2c8.6,6.3,17.2,12.5,25.7,18.8c142-60.4,266.7-81.9,375.8-68.4C332,342.3,195.9,364.1,45.4,420.2"
+    ></path>
+    <path
+      d="M162.7,430.1c82.5-51.8,165.3-66.4,243-44.6c-90.2-4.2-160.3,16.4-224.4,60.4C174.8,439.7,169.3,436.4,162.7,430.1"
+    ></path>
+  </g>
+  <g fill="url(#harm-leaf-arcs)">
+    <path
+      d="M270.1,45.7C105.8,179.9,152.1,251.8,217.4,318c-27.6-77.4-18.5-134.2,6.6-182.1c-10.9,83.1-8.3,137,18.1,183.7c2.7-3.7,17-13.7,19.7-17.4c0-24.3,8.8-46.4,26.3-66.5C289.8,185.5,219.3,110.5,270.1,45.7"
+    ></path>
+    <path
+      d="M268.4,303.8c16.6-98.5,81.5-143.3,238.6-85.5c-89.3-4-99.3,151.9-236.9,106.1c47-48.4,96.7-79.3,148.1-98.2C379.8,225.4,305.7,252.2,268.4,303.8"
+    ></path>
+    <path
+      d="M5.2,276.8c77.4-0.3,108.6,139.6,189.2,76c-43.7-37-81.4-60.7-111.9-68.1c37.8,2.6,69.1,13.2,113.5,55.4C179.4,266.8,118.9,245.1,5.2,276.8"
+    ></path>
+  </g>
+</svg>

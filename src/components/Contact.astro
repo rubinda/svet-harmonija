@@ -8,12 +8,12 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "MISSING_WEB3FORMS_KEY
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="grid gap-12 md:grid-cols-2 md:gap-16">
       <div data-reveal>
-        <p class="eyebrow">Rezervacija</p>
+        <p class="eyebrow">Vabljeni</p>
         <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bark sm:text-5xl">
           Rezervirajte termin
         </h2>
         <p class="mt-6 text-lg leading-relaxed text-muted">
-          Najlažje se dogovorimo po telefonu. Sporočite kaj vas zanima in vam bomo svetovali glede
+          Najlažje se dogovorimo po telefonu. Sporočite kaj vas zanima in vam svetujemo glede
           obravnave, trajanja in cene.
         </p>
 
@@ -81,10 +81,12 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "MISSING_WEB3FORMS_KEY
             </label>
             <textarea id="c_message" name="sporocilo" rows="5" required class="field"></textarea>
           </div>
-          <button type="submit" id="contact-submit" class="btn-primary w-full">
-            Pošljite povpraševanje
-          </button>
-          <p id="contact-status" class="hidden text-center text-sm text-red-700" role="alert"></p>
+          <div>
+            <button type="submit" id="contact-submit" class="btn-primary w-full">
+              Pošljite povpraševanje
+            </button>
+            <p id="contact-status" class="mt-3 hidden text-center text-sm text-red-700" role="alert"></p>
+          </div>
         </form>
 
         <div
