@@ -1,0 +1,97 @@
+---
+const links = [
+  { href: "#ponudba", label: "Ponudba" },
+  { href: "#salon", label: "Salon" },
+  { href: "#mnenja", label: "Mnenja" },
+  { href: "#darilni-boni", label: "Darilni boni" },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-sand/70 bg-oat/85 backdrop-blur-md"
+>
+  <nav class="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <a href="#vrh" class="flex items-center gap-2.5" aria-label="Salon Harmonija — na vrh">
+      <svg class="h-10 w-10 shrink-0" viewBox="0 0 40 40" role="img" aria-label="Salon Harmonija">
+        <rect width="40" height="40" rx="11" fill="#c06a3e"></rect>
+        <g fill="#fbf8f2">
+          <!-- three leaves from the original logo (see LeafMark.astro), scaled above the H -->
+          <g transform="translate(8.78 0.03) scale(0.0438)">
+            <path d="M270.1,45.7C105.8,179.9,152.1,251.8,217.4,318c-27.6-77.4-18.5-134.2,6.6-182.1c-10.9,83.1-8.3,137,18.1,183.7c2.7-3.7,17-13.7,19.7-17.4c0-24.3,8.8-46.4,26.3-66.5C289.8,185.5,219.3,110.5,270.1,45.7"></path>
+            <path d="M268.4,303.8c16.6-98.5,81.5-143.3,238.6-85.5c-89.3-4-99.3,151.9-236.9,106.1c47-48.4,96.7-79.3,148.1-98.2C379.8,225.4,305.7,252.2,268.4,303.8"></path>
+            <path d="M5.2,276.8c77.4-0.3,108.6,139.6,189.2,76c-43.7-37-81.4-60.7-111.9-68.1c37.8,2.6,69.1,13.2,113.5,55.4C179.4,266.8,118.9,245.1,5.2,276.8"></path>
+          </g>
+          <!-- slab-serif H -->
+          <rect x="12" y="17" width="4" height="13" rx="0.4"></rect>
+          <rect x="24" y="17" width="4" height="13" rx="0.4"></rect>
+          <rect x="12" y="21.8" width="16" height="3" rx="0.4"></rect>
+          <rect x="10.5" y="17" width="7" height="1.7" rx="0.4"></rect>
+          <rect x="10.5" y="28.3" width="7" height="1.7" rx="0.4"></rect>
+          <rect x="22.5" y="17" width="7" height="1.7" rx="0.4"></rect>
+          <rect x="22.5" y="28.3" width="7" height="1.7" rx="0.4"></rect>
+        </g>
+      </svg>
+      <span class="flex items-baseline gap-2">
+        <span class="font-display text-2xl font-semibold tracking-tight text-bark">Harmonija</span>
+        <span class="hidden font-display text-lg italic text-clay sm:inline">masažni salon</span>
+      </span>
+    </a>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      aria-label="Preklopi meni"
+      aria-expanded="false"
+      class="flex h-11 w-11 items-center justify-center rounded-full text-bark transition hover:bg-sand/60 md:hidden"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <ul
+      id="nav-menu"
+      class="absolute inset-x-0 top-20 flex-col gap-1 border-b border-sand/70 bg-oat px-5 py-4 md:static md:flex md:flex-row md:items-center md:gap-9 md:border-0 md:bg-transparent md:p-0"
+    >
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block rounded-lg px-3 py-2 text-sm font-medium text-ink/80 transition hover:text-clay md:px-0 md:py-0"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="mt-2 md:mt-0 md:ml-2">
+        <a href="#kontakt" class="btn-primary w-full py-2.5 text-xs md:w-auto">Rezervirajte termin</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-menu");
+
+  const close = () => {
+    menu?.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  };
+
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth < 768) close();
+    });
+  });
+</script>

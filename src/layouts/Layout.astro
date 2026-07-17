@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import ogImage from "../assets/img/store_inside.jpg";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Svet Harmonija – masažni salon v Škofji vasi",
+  description =
+    "Masažno terapevtski salon Harmonija v Škofji vasi pri Celju. Osebna obravnava, prilagojena prav vam: masaže, maderoterapija, razstrupljanje in darilni boni.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Flag JS so scroll-reveal only hides content when it can also reveal it.
+      document.documentElement.classList.add("js");
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="masažni salon, masaže, maderoterapija, razstrupljanje, darilni boni, Škofja vas, Celje"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sl_SI" />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      const reveals = document.querySelectorAll("[data-reveal]");
+      const motionOk = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+      if (motionOk && reveals.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>

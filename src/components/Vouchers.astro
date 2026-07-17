@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import voucherImage from "../assets/img/voucher.jpg";
+---
+
+<section id="darilni-boni" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div
+      class="grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-sage/12 p-8 sm:p-12 md:grid-cols-2 md:gap-14"
+      data-reveal
+    >
+      <div>
+        <p class="eyebrow">Podarite</p>
+        <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bark sm:text-5xl">
+          Darilni bon
+        </h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+          <p>
+            Razvajanje je lepo darilo. Izbirate lahko med boni za posamezno storitev ali za znesek
+            po vaši izbiri.
+          </p>
+          <p>Darilne bone lahko naročite in vam jih pošljemo po pošti.</p>
+        </div>
+        <a href="#kontakt" class="btn-primary mt-8">Naročite darilni bon</a>
+      </div>
+
+      <div class="relative">
+        <Image
+          src={voucherImage}
+          alt="Darilni bon salona Harmonija"
+          widths={[400, 640, 900]}
+          sizes="(min-width: 768px) 45vw, 90vw"
+          class="w-full rotate-1 rounded-2xl object-cover shadow-xl shadow-bark/15 transition duration-500 hover:rotate-0"
+        />
+      </div>
+    </div>
+  </div>
+</section>

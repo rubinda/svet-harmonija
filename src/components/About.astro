@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import salonImage from "../assets/img/store_inside.jpg";
+
+const googleMapsUrl = "https://www.google.com/maps/place/Škofja+vas+50a,+3211+Škofja+vas/";
+---
+
+<section id="salon" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-2">
+    <div class="relative order-2 md:order-1" data-reveal>
+      <div class="overflow-hidden rounded-[2rem] rounded-bl-[5rem] shadow-xl shadow-bark/10">
+        <Image
+          src={salonImage}
+          alt="Notranjost masažnega salona Harmonija — mizica za masažo in prijeten ambient"
+          widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 768px) 45vw, 90vw"
+          class="aspect-[5/4] w-full object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="order-1 md:order-2" data-reveal>
+      <p class="eyebrow">Obiščite</p>
+      <h2 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bark sm:text-5xl">
+        Naš salon
+      </h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-muted">
+        <p>
+          V salonu Harmonija vas pričaka osebna obravnava — topel, strokoven pristop prilagojen
+          prav vašim željam, ki si ga stranke zapomnijo do naslednjega obiska.
+        </p>
+        <p>
+          Salon se nahaja v&nbsp;
+          <a
+            href={googleMapsUrl}
+            target="_blank"
+            rel="noopener"
+            class="font-medium text-clay underline decoration-clay/30 underline-offset-4 transition hover:decoration-clay"
+            >Škofji vasi</a
+          > v neposredni bližini Celja. Za vsako stranko si vzamemo čas in pričaramo lepo doživetje.
+        </p>
+        <p class="font-display text-2xl italic text-sage-deep">Lepo vabljeni.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location map (Leaflet + OpenStreetMap raster tiles — free, no API key, no WebGL) -->
+  <div class="mx-auto mt-14 max-w-6xl px-5 sm:px-8" data-reveal>
+    <div class="relative z-0 overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-sand">
+      <div id="salon-map" class="h-[320px] w-full sm:h-[420px]"></div>
+    </div>
+    <p class="mt-4 text-center text-muted">
+      Škofja vas 50A, 3211 Škofja vas ·{" "}
+      <a
+        href={googleMapsUrl}
+        target="_blank"
+        rel="noopener"
+        class="font-medium text-clay underline decoration-clay/30 underline-offset-4 hover:decoration-clay"
+        >Odprite v Google Zemljevidih</a
+      >
+    </p>
+  </div>
+</section>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
+  const el = document.getElementById("salon-map");
+  if (el) {
+    const coords: [number, number] = [46.2684203, 15.2932108];
+    const map = L.map(el, { scrollWheelZoom: false }).setView(coords, 15);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    const icon = L.divIcon({
+      className: "salon-pin",
+      html: `<svg width="32" height="44" viewBox="0 0 32 44" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 1.5C8 1.5 1.5 8 1.5 16c0 10.4 14.5 26.5 14.5 26.5S30.5 26.4 30.5 16C30.5 8 24 1.5 16 1.5Z" fill="#c06a3e" stroke="#fbf8f2" stroke-width="2"/>
+        <circle cx="16" cy="16" r="5.2" fill="#fbf8f2"/>
+      </svg>`,
+      iconSize: [32, 44],
+      iconAnchor: [16, 43],
+      popupAnchor: [0, -38],
+    });
+    L.marker(coords, { icon }).addTo(map).bindPopup("Svet Harmonija");
+    // ensure correct sizing after the reveal transition settles
+    setTimeout(() => map.invalidateSize(), 300);
+  }
+</script>
+
+<style is:global>
+  #salon-map .salon-pin,
+  #salon-map .leaflet-div-icon {
+    background: transparent;
+    border: none;
+  }
+  #salon-map .leaflet-control-zoom {
+    margin: 1.1rem 0 0 1.1rem;
+  }
+  #salon-map .leaflet-control-attribution {
+    margin: 0 2.25rem 0.75rem 0;
+    border-radius: 6px;
+  }
+</style>
