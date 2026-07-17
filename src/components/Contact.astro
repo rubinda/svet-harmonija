@@ -1,0 +1,49 @@
+---
+---
+
+<section id="kontakt" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto grid max-w-6xl items-start gap-12 px-5 md:grid-cols-2">
+    <div>
+      <p class="font-script text-4xl text-brand">Kontakt</p>
+      <h2 class="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Rezervacija termina
+      </h2>
+      <span class="mt-5 block h-px w-16 bg-brand/60"></span>
+      <p class="mt-6 leading-relaxed text-muted">
+        Rezervacije terminov sprejemamo po telefonu
+        <a href="tel:+38641264809" class="font-medium text-brand hover:underline">041&nbsp;264&nbsp;809</a>.
+        Uporabite lahko tudi spodnji obrazec ali nam pišite na
+        <a href="mailto:svetharmonija@gmail.com" class="font-medium text-brand hover:underline"
+          >svetharmonija@gmail.com</a
+        >.
+      </p>
+      <p class="mt-4 leading-relaxed text-muted">
+        V primeru, da smo zasedeni, vas pokličemo nazaj v najkrajšem možnem času.
+      </p>
+    </div>
+
+    <form
+      method="POST"
+      action="https://formspree.io/f/xeqvkorb"
+      class="space-y-5 rounded-2xl bg-sand p-6 shadow-sm ring-1 ring-black/5 sm:p-8"
+    >
+      <div>
+        <label for="c_name" class="mb-1.5 block text-sm font-medium text-ink">Vaše ime</label>
+        <input type="text" id="c_name" name="posiljatelj" class="field" />
+      </div>
+      <div>
+        <label for="c_contact" class="mb-1.5 block text-sm font-medium text-ink">
+          Vaš e-naslov ali telefon
+        </label>
+        <input type="text" id="c_contact" name="kontakt" required class="field" />
+      </div>
+      <div>
+        <label for="c_message" class="mb-1.5 block text-sm font-medium text-ink">
+          Vaše sporočilo
+        </label>
+        <textarea id="c_message" name="sporocilo" rows="6" required class="field"></textarea>
+      </div>
+      <button type="submit" class="btn-primary w-full sm:w-auto">Pošlji</button>
+    </form>
+  </div>
+</section>

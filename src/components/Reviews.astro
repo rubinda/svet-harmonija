@@ -1,0 +1,36 @@
+---
+import { reviews } from "../data/reviews";
+---
+
+<section id="mnenja" class="bg-sand py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-center">
+      <p class="font-script text-4xl text-brand sm:text-5xl">Mnenja</p>
+      <h2 class="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        Kaj pravijo naše stranke
+      </h2>
+      <span class="mx-auto mt-5 block h-px w-16 bg-brand/60"></span>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {
+        reviews.map((review) => (
+          <figure class="flex flex-col rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
+            <div class="flex items-center gap-4">
+              <img
+                src={review.image}
+                alt={review.author}
+                loading="lazy"
+                class="h-14 w-14 rounded-full object-cover"
+              />
+              <figcaption class="font-script text-3xl text-brand">{review.author}</figcaption>
+            </div>
+            <blockquote class="mt-5 text-sm leading-relaxed text-muted">
+              “{review.text}”
+            </blockquote>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
