@@ -14,6 +14,61 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    title: "Masaža",
+    category: "Sprostitev",
+    image: massage,
+    paragraphs: [
+      "Nudimo klasične, terapevtske, aroma in refleksne masaže, kot tudi masaže stopal, hrbta in drugih delov telesa.",
+      "Sproščajo napete mišice in um, izboljšujejo kakovost spanja, uravnavajo krvni tlak ter izboljšujejo dihanje in cirkulacijo krvi.",
+    ],
+  },
+  {
+    title: "Relax Spa Tretmaji",
+    category: "Sprostitev",
+    image: massage,
+    paragraphs: [
+      "Prepustite se popolni sprostitvi z izbranimi spa tretmaji, ki nežno obnovijo telo, um in duha.",
+      "Kombinacija topline, negovalnih ritualov in sprostitvenih tehnik pomaga zmanjšati napetost, povrniti notranje ravnovesje ter ustvariti občutek lahkotnosti in globokega miru.",
+    ],
+  },
+  {
+    title: "Shujševalni program",
+    category: "Dobro počutje",
+    image: vacuslim,
+    paragraphs: [
+      "Individualno prilagojen program združuje učinkovite tretmaje, strokovno podporo in celosten pristop k oblikovanju telesa.",
+      "Skupaj ustvarimo pot do boljšega počutja, večje vitalnosti in trajnostnih rezultatov, prilagojenih vašim ciljem in življenjskemu slogu.",
+    ],
+  },
+  {
+    title: "Antistres program",
+    category: "Dobro počutje",
+    image: massage,
+    paragraphs: [
+      "Program je namenjen umiritvi misli, zmanjševanju vsakodnevnega stresa ter obnovi telesne in čustvene energije.",
+      "S skrbno izbranimi terapevtskimi tehnikami spodbujamo globoko sprostitev, psihofizično regeneracijo in ponovno vzpostavitev notranjega ravnovesja."
+    ]
+  },
+  {
+    title: "Paketi razvajanja",
+    category: "Razvajanje",
+    image: massage,
+    paragraphs: [
+      "Premišljeno sestavljeni paketi združujejo izbrane tretmaje v edinstveno izkušnjo popolnega razvajanja.",
+      "Vsak paket je zasnovan tako, da neguje telo, sprosti um in vam podari dragocen trenutek, namenjen izključno vam."
+    ]
+  },
+
+  {
+    title: "Tečaji in delavnice",
+    category: "Osebna rast",
+    image: massage,
+    paragraphs: [
+      "Skozi tečaje in delavnice odpiramo prostor za nova znanja, osebno rast in ustvarjalno izražanje.",
+      "V prijetnem in spodbudnem okolju pridobivate praktične veščine, poglabljate stik s seboj ter odkrivate nove poti do boljšega počutja in ravnovesja."
+    ]
+  },
+  {
     title: "Maderoterapija",
     category: "Oblikovanje telesa",
     image: maderotherapy,
@@ -26,7 +81,8 @@ export const services: Service[] = [
     category: "Nega obraza",
     image: japaneseCosmoLifting,
     paragraphs: [
-      "Sprošča notranjo napetost, kar pojasni dobro počutje, ki nas prevzame ob tej terapiji. Z delovanjem na akupunkturne točke in refleksne cone v kombinaciji z japonsko tehniko enajstih korakov stimulacije mišic in limfe blagodejno delujemo na zdravje kože.",
+      "Sprošča notranjo napetost, kar pojasni dobro počutje, ki nas prevzame ob tej terapiji.",
+      "Z delovanjem na akupunkturne točke in refleksne cone v kombinaciji z japonsko tehniko enajstih korakov stimulacije mišic in limfe blagodejno delujemo na zdravje kože."
     ],
   },
   {
@@ -34,26 +90,20 @@ export const services: Service[] = [
     category: "Razstrupljanje",
     image: aquaDetox,
     paragraphs: [
-      "Kratki tretmaji z napravo Aqua Detox lahko imunskemu sistemu omogočijo bolj učinkovito delovanje in razstrupljanje organizma. Terapija spodbuja naravne telesne funkcije izločanja in tako podpira odstranjevanje strupov ter drugih nečistoč.",
-    ],
-  },
-  {
-    title: "Masaža",
-    category: "Sprostitev",
-    image: massage,
-    paragraphs: [
-      "Nudimo klasične, kraljevske in refleksne masaže, kot tudi masaže stopal, hrbta in drugih delov telesa.",
-      "Sproščajo napete mišice in um, izboljšujejo kakovost spanja, uravnavajo krvni tlak ter izboljšujejo dihanje in cirkulacijo krvi.",
-    ],
-  },
-  {
-    title: "Shujševalni tretma (Vacuslim)",
-    category: "Oblikovanje telesa",
-    image: vacuslim,
-    paragraphs: [
-      "Deluje na osnovi aktivnih rastlinskih sestavin, toplotnega učinka in vakuumske vreče, ki deluje kot »carbo« efekt. Poveča celično dihanje, limfni pretok, mikrocirkulacijo, vnos preparatov ter odvajanje vode in strupov iz telesa.",
-      "Tretma se izvaja samostojno vsak drugi dan ali 2× tedensko. Potrebnih je od 10 do 12 tretmajev.",
-      "Vacuslim je priporočljivo vključiti tudi v druge tretmaje proti celulitu ali odpravljanju maščobnih oblog – v kombinaciji z Endospheres terapijo, kavitacijo, Cryolipolizo, radiofrekvenco, limfno drenažo, ročno anticelulitno masažo in drugimi.",
+      "Kratki tretmaji z napravo Aqua Detox lahko imunskemu sistemu omogočijo bolj učinkovito delovanje in razstrupljanje organizma.",
+      "Terapija spodbuja naravne telesne funkcije izločanja in tako podpira odstranjevanje strupov ter drugih nečistoč."
     ],
   },
 ];
+
+export const categories: string[] = [...new Set(services.map((s) => s.category))];
+
+export function categorySlug(category: string): string {
+  return category
+    .toLowerCase()
+    .replaceAll("č", "c")
+    .replaceAll("š", "s")
+    .replaceAll("ž", "z")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

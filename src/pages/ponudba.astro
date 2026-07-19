@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Divider from "../components/Divider.astro";
+import { services, categories, categorySlug } from "../data/services";
+---
+
+<Layout
+  title="Ponudba – Svet Harmonija"
+  description="Celotna ponudba masažno terapevtskega salona Harmonija: masaže, programi za dobro počutje, razvajanje, oblikovanje telesa, nega obraza in razstrupljanje."
+>
+  <Nav />
+  <main class="pt-20">
+    <!-- Header -->
+    <section class="py-16 text-center sm:py-20" data-reveal>
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <p class="eyebrow">Naša ponudba</p>
+        <h1 class="mt-2 font-display text-4xl font-semibold tracking-tight text-bark sm:text-5xl">
+          Storitve in programi
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+          Vsaka obravnava je prilagojena vam. Trajanje in ceno z veseljem uskladimo ob rezervaciji –
+          skupaj izberemo, kar vam najbolj ustreza.
+        </p>
+        <div class="mt-8"><Divider /></div>
+      </div>
+    </section>
+
+    <!-- Services grouped by category, each as a full-width editorial row -->
+    {
+      categories.map((category) => {
+        const items = services.filter((s) => s.category === category);
+        return (
+          <section id={categorySlug(category)} class="py-12 sm:py-16">
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
+              <h2 class="font-display text-2xl font-semibold tracking-tight text-bark sm:text-3xl">
+                {category}
+              </h2>
+              <span class="mt-4 block h-px w-16 bg-sage/50" />
+
+              <div class="mt-12 space-y-16 sm:space-y-20">
+                {items.map((service) => {
+                  const i = services.indexOf(service);
+                  return (
+                    <article class="grid items-center gap-8 md:grid-cols-2 md:gap-14" data-reveal>
+                      <div class={`overflow-hidden rounded-[1.75rem] shadow-lg shadow-bark/10 ${i % 2 ? "md:order-2" : ""}`}>
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          widths={[400, 640, 900, 1200]}
+                          sizes="(min-width: 768px) 45vw, 90vw"
+                          class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-[1.04]"
+                        />
+                      </div>
+
+                      <div class={i % 2 ? "md:order-1" : ""}>
+                        <h3 class="font-display text-3xl font-semibold tracking-tight text-bark sm:text-4xl">
+                          {service.title}
+                        </h3>
+                        <div class="mt-4 space-y-3 leading-relaxed text-muted">
+                          {service.paragraphs.map((p) => (
+                            <p>{p}</p>
+                          ))}
+                        </div>
+                        <p class="mt-6 flex items-center gap-2 text-sm text-sage-deep">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 14" /></svg>
+                          Termin po dogovoru · cena na povpraševanje
+                        </p>
+                        <a href="/#kontakt" data-service={service.title} class="link-arrow mt-4">
+                          Rezervirajte termin
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        );
+      })
+    }
+
+    <!-- Booking CTA -->
+    <section class="py-16 sm:py-24" data-reveal>
+      <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
+        <p class="eyebrow">Se ne morete odločiti?</p>
+        <h2 class="mt-2 font-display text-3xl font-semibold tracking-tight text-bark sm:text-4xl">
+          Z veseljem vam svetujemo
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl leading-relaxed text-muted">
+          Pokličite nas ali pošljite povpraševanje in skupaj izberemo ponudbo, ki vam najbolj
+          ustreza.
+        </p>
+        <a href="/#kontakt" class="btn-primary mt-8">Rezervirajte termin</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
