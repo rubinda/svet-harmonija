@@ -69,5 +69,32 @@ const {
         reveals.forEach((el) => el.classList.add("is-visible"));
       }
     </script>
+
+    <script>
+      function applyService(value: string): boolean {
+        const select = document.getElementById("c_service") as HTMLSelectElement | null;
+        if (select && Array.from(select.options).some((o) => o.value === value)) {
+          select.value = value;
+          return true;
+        }
+        return false;
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target as Element | null;
+        const link = target?.closest("a[data-service]");
+        if (!link) return;
+        const value = link.getAttribute("data-service") ?? "";
+        if (!applyService(value)) {
+          sessionStorage.setItem("prefillService", value);
+        }
+      });
+
+      const stashed = sessionStorage.getItem("prefillService");
+      if (stashed) {
+        sessionStorage.removeItem("prefillService");
+        applyService(stashed);
+      }
+    </script>
   </body>
 </html>
